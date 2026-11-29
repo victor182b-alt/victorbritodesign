@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Página oculta: fora do menu e dos buscadores. Só acessa quem recebe o link /briefing -->
+  <meta name="robots" content="noindex, nofollow">
+  <script>document.documentElement.classList.add('js');</script>
+  <title>Briefing — Victor Brito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #0a0a0a;
+      --color-bg-alt: #040505;
+      --color-text: #ffffff;
+      --color-text-muted: rgba(255, 255, 255, .72);
+      --color-border: rgba(255, 255, 255, .14);
+      --color-primary: #0509ff;
+      --container: 1008px;
+      --gutter: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(70% 50% at 50% 0%, rgba(5, 9, 255, .28), transparent 70%),
+        var(--color-bg-alt);
+      color: var(--color-text);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: calc(var(--container) + var(--gutter) * 2);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--color-primary);
+      color: var(--color-text);
+      font: inherit;
+      font-weight: 700;
+      border: 1px solid transparent;
+      border-radius: 360px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: filter .2s ease, transform .3s ease-out, opacity .2s ease;
+    }
+    .btn:hover { filter: brightness(1.15); transform: translateY(-4px); }
+    .btn:active { transform: scale(.97); }
+    .btn[disabled] { opacity: .6; cursor: progress; transform: none; }
+    .btn--ghost { background: rgba(45, 44, 45, .5); border-color: var(--color-border); }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 10; padding: 12px 0; transition: background-color .3s ease; }
+    .site-header.is-scrolled { background: rgba(10, 10, 10, .85); backdrop-filter: blur(12px); }
+    .header { display: flex; align-items: center; justify-content: space-between; }
+    .header__logo img { width: 40px; height: 40px; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+    .header__logo:hover img { transform: rotate(-12deg) scale(1.08); }
+
+    .briefing { max-width: calc(720px + var(--gutter) * 2); padding-top: 56px; padding-bottom: 96px; }
+
+    /* Apresentação */
+    .hello { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+    .hello__me { display: flex; align-items: center; gap: 16px; }
+    .hello__photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, .14); }
+    .hello__name { margin: 0; font-size: 18px; font-weight: 700; }
+    .hello__role { margin: 2px 0 0; font-size: 14px; color: var(--color-text-muted); }
+    .hello__title { margin: 8px 0 0; font-size: 48px; font-weight: 900; line-height: 1.1; }
+    .hello p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--color-text-muted); }
+    .hello strong { color: var(--color-text); }
+    .hello__note {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 12px; font-size: 13px; font-weight: 700;
+      background: rgba(45, 44, 45, .4); border: 1px solid var(--color-border); border-radius: 360px;
+    }
+
+    /* Formulário */
+    .form { display: flex; flex-direction: column; gap: 28px; margin-top: 56px; }
+    .form__intro { margin: 0; padding-top: 32px; border-top: 1px solid var(--color-border); font-size: 24px; font-weight: 900; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field__label { font-size: 16px; font-weight: 700; line-height: 1.4; }
+    .field__num { color: rgba(255, 255, 255, .4); margin-right: 6px; }
+    .field__opt { font-weight: 400; color: rgba(255, 255, 255, .45); font-size: 14px; }
+    .field__hint { margin: -2px 0 0; font-size: 14px; line-height: 1.4; color: rgba(255, 255, 255, .55); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .input {
+      width: 100%;
+      padding: 14px 16px;
+      font: inherit;
+      font-size: 16px;
+      color: var(--color-text);
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .input::placeholder { color: rgba(255, 255, 255, .35); }
+    .input:hover { border-color: rgba(255, 255, 255, .28); }
+    .input:focus { outline: none; border-color: var(--color-primary); background: rgba(5, 9, 255, .06); box-shadow: 0 0 0 4px rgba(5, 9, 255, .25); }
+    textarea.input { min-height: 132px; resize: vertical; line-height: 1.5; }
+    .field.is-invalid .input { border-color: #ff5c5c; }
+
+    /* opções em checkbox, duas colunas */
+    fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-top: 8px; }
+    .check { display: flex; align-items: center; gap: 12px; font-size: 16px; cursor: pointer; }
+    .check input {
+      appearance: none; -webkit-appearance: none; flex: none;
+      width: 22px; height: 22px; margin: 0;
+      border: 1.5px solid rgba(255, 255, 255, .35); border-radius: 6px;
+      background: rgba(255, 255, 255, .04) center / 14px no-repeat;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .check:hover input { border-color: rgba(255, 255, 255, .6); }
+    .check input:checked {
+      background-color: var(--color-primary); border-color: var(--color-primary);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+    }
+    .check input:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(5, 9, 255, .35); }
+
+    .form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 8px; }
+    .form__actions .btn { padding: 14px 28px; font-size: 16px; }
+    .form__status { margin: 0; font-size: 14px; color: var(--color-text-muted); }
+    .form__status.is-error { color: #ff8a8a; }
+
+    /* Tela de obrigado */
+    .done { display: none; flex-direction: column; align-items: flex-start; gap: 16px; margin-top: 56px; padding: 32px; border: 1px solid var(--color-border); border-radius: 16px; background: rgba(255, 255, 255, .03); }
+    .done h2 { margin: 0; font-size: 32px; font-weight: 900; }
+    .done p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--color-text-muted); }
+    .is-sent .form { display: none; }
+    .is-sent .done { display: flex; }
+
+    /* campo isca contra spam (fica invisível) */
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* Animações de entrada (mesmas das outras páginas) */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translate3d(0, 48px, 0); }
+      to   { opacity: 1; transform: none; }
+    }
+    .js [data-reveal] { opacity: 0; }
+    .js [data-reveal].is-visible { opacity: 1; animation: fadeInUp .9s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s) backwards; }
+
+    @media (max-width: 600px) {
+      :root { --gutter: 20px; }
+      .briefing { padding-top: 24px; padding-bottom: 56px; }
+      .hello__title { font-size: 32px; }
+      .hello p { font-size: 16px; }
+      .row { grid-template-columns: 1fr; }
+      .checks { grid-template-columns: 1fr; }
+      .form { margin-top: 40px; }
+      .form__actions .btn { width: 100%; }
+      .done { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-header">
+    <header class="container header">
+      <a href="/" class="header__logo" aria-label="Início">
+        <img src="assets/logo.png" alt="Logo Victor Brito" width="40" height="40">
+      </a>
+    </header>
+  </div>
+
+  <main class="container briefing" id="briefing">
+    <section class="hello" aria-labelledby="briefing-title">
+      <div class="hello__me" data-reveal>
+        <img class="hello__photo" src="assets/foto-perfil.png" alt="Foto de Victor Brito" width="72" height="72">
+        <div>
+          <p class="hello__name">Victor Brito</p>
+          <p class="hello__role">Product, UX e Visual Designer</p>
+        </div>
+      </div>
+      <h1 class="hello__title" id="briefing-title" data-reveal style="--delay: .1s">Oi! Que bom ter você por aqui.</h1>
+      <div data-reveal style="--delay: .2s">
+        <p>Sou designer de produto, UX e visual. Trabalho com <strong>landing pages, sites, identidade visual e interfaces</strong> que ajudam negócios a vender mais e se comunicar melhor.</p>
+        <p style="margin-top: 16px">Antes de começar, <strong>vamos coletar algumas informações para o seu projeto</strong>. Assim eu chego na nossa conversa já entendendo o seu negócio e o seu cliente.</p>
+      </div>
+      <span class="hello__note" data-reveal style="--delay: .3s">⏱ Leva uns 5 minutos</span>
+    </section>
+
+    <form class="form" id="briefing-form" novalidate data-reveal style="--delay: .4s">
+      <h2 class="form__intro">Sobre você e o seu negócio</h2>
+
+      <div class="row">
+        <label class="field">
+          <span class="field__label">Seu nome</span>
+          <input class="input" name="nome" autocomplete="name" required placeholder="Como posso te chamar?">
+        </label>
+        <label class="field">
+          <span class="field__label">WhatsApp ou email</span>
+          <input class="input" name="contato" autocomplete="email" required placeholder="Para eu te responder">
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field__label"><span class="field__num">01</span>Nome da sua empresa</span>
+        <input class="input" name="empresa" autocomplete="organization" required placeholder="Ex.: Studio Aurora">
+      </label>
+
+      <label class="field">
+        <span class="field__label"><span class="field__num">02</span>Perfil de cliente</span>
+        <span class="field__hint">Me fale um pouco sobre eles: idade, classe social, onde moram, o que valorizam, como chegam até você.</span>
+        <textarea class="input" name="perfil_cliente" required placeholder="Ex.: mulheres de 25 a 40 anos, classe B, que trabalham fora e buscam praticidade..."></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field__label"><span class="field__num">03</span>Serviços que você oferece e valores</span>
+        <span class="field__hint">Liste os principais serviços ou produtos e quanto cobra (pode ser uma faixa de preço).</span>
+        <textarea class="input" name="servicos_valores" required placeholder="Ex.: consultoria individual — R$ 350; pacote mensal — R$ 1.200..."></textarea>
+      </label>
+
+      <h2 class="form__intro">Sobre o projeto</h2>
+
+      <fieldset class="field">
+        <legend class="field__label"><span class="field__num">04</span>O que você precisa? <span class="field__opt">(pode marcar mais de um)</span></legend>
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="precisa" value="Landing page">Landing page</label>
+          <label class="check"><input type="checkbox" name="precisa" value="Site institucional">Site institucional</label>
+          <label class="check"><input type="checkbox" name="precisa" value="Identidade visual">Identidade visual</label>
+          <label class="check"><input type="checkbox" name="precisa" value="App / produto digital">App / produto digital</label>
+          <label class="check"><input type="checkbox" name="precisa" value="Posts e redes sociais">Posts e redes sociais</label>
+          <label class="check"><input type="checkbox" name="precisa" value="Ainda não sei">Ainda não sei</label>
+        </div>
+      </fieldset>
+
+      <label class="field">
+        <span class="field__label"><span class="field__num">05</span>Qual o principal objetivo? <span class="field__opt">(opcional)</span></span>
+        <textarea class="input" name="objetivo" placeholder="Ex.: gerar mais pedidos pelo WhatsApp, passar mais credibilidade, lançar um produto novo..."></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field__label"><span class="field__num">06</span>Referências e concorrentes <span class="field__opt">(opcional)</span></span>
+        <span class="field__hint">Links de sites, perfis ou marcas que você admira, ou que concorrem com você.</span>
+        <textarea class="input" name="referencias" placeholder="Cole links ou nomes aqui"></textarea>
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span class="field__label"><span class="field__num">07</span>Prazo desejado <span class="field__opt">(opcional)</span></span>
+          <select class="input" name="prazo">
+            <option value="">Selecione</option>
+            <option>O quanto antes</option>
+            <option>Em até 1 mês</option>
+            <option>De 1 a 3 meses</option>
+            <option>Sem pressa</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label"><span class="field__num">08</span>Investimento previsto <span class="field__opt">(opcional)</span></span>
+          <select class="input" name="investimento">
+            <option value="">Selecione</option>
+            <option>Até R$ 1.500</option>
+            <option>R$ 1.500 a R$ 3.000</option>
+            <option>R$ 3.000 a R$ 6.000</option>
+            <option>Acima de R$ 6.000</option>
+            <option>Prefiro conversar</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field__label"><span class="field__num">09</span>Algo mais que eu deva saber? <span class="field__opt">(opcional)</span></span>
+        <textarea class="input" name="extra" placeholder="Fique à vontade"></textarea>
+      </label>
+
+      <label class="hp" aria-hidden="true">Não preencha: <input name="website" tabindex="-1" autocomplete="off"></label>
+
+      <div class="form__actions">
+        <button class="btn" type="submit" id="briefing-submit">Enviar briefing</button>
+        <p class="form__status" id="briefing-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <section class="done" aria-live="polite">
+      <h2>Recebi, obrigado! 🙌</h2>
+      <p>Vou ler tudo com calma e te chamo em breve para conversarmos sobre o projeto.</p>
+      <a class="btn btn--ghost" href="/" style="padding: 12px 24px">Ver meu portfólio</a>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const header = document.querySelector('.site-header');
+      const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      requestAnimationFrame(() => document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-visible')));
+
+      const form = document.getElementById('briefing-form');
+      const btn = document.getElementById('briefing-submit');
+      const status = document.getElementById('briefing-status');
+      const WHATSAPP = '5511976625372';
+
+      const LABELS = {
+        nome: 'Nome', contato: 'Contato', empresa: 'Empresa', perfil_cliente: 'Perfil de cliente',
+        servicos_valores: 'Serviços e valores', precisa: 'O que precisa', objetivo: 'Objetivo',
+        referencias: 'Referências', prazo: 'Prazo', investimento: 'Investimento', extra: 'Observações',
+      };
+
+      const collect = () => {
+        const fd = new FormData(form);
+        const data = {};
+        for (const key of Object.keys(LABELS)) {
+          const values = fd.getAll(key).map(v => String(v).trim()).filter(Boolean);
+          data[key] = values.join(', ');
+        }
+        data.website = String(fd.get('website') || '');
+        return data;
+      };
+
+      /* se o envio falhar, oferece mandar as respostas pelo WhatsApp */
+      const whatsappLink = data => {
+        const text = '*Briefing*\n\n' + Object.entries(LABELS)
+          .filter(([k]) => data[k])
+          .map(([k, label]) => `*${label}:* ${data[k]}`).join('\n\n');
+        return `https://api.whatsapp.com/send/?phone=${WHATSAPP}&text=${encodeURIComponent(text)}`;
+      };
+
+      form.addEventListener('input', e => e.target.closest('.field')?.classList.remove('is-invalid'));
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        status.className = 'form__status';
+        status.textContent = '';
+
+        const invalid = [...form.querySelectorAll('[required]')].filter(el => !el.value.trim());
+        invalid.forEach(el => el.closest('.field').classList.add('is-invalid'));
+        if (invalid.length) {
+          status.classList.add('is-error');
+          status.textContent = 'Preencha os campos obrigatórios.';
+          invalid[0].focus();
+          return;
+        }
+
+        const data = collect();
+        btn.disabled = true;
+        btn.textContent = 'Enviando...';
+        try {
+          const res = await fetch('/api/briefing', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          document.getElementById('briefing').classList.add('is-sent');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          status.classList.add('is-error');
+          status.innerHTML = `Não consegui enviar agora. <a href="${whatsappLink(data)}" target="_blank" rel="noopener" style="text-decoration: underline; color: #fff">Enviar pelo WhatsApp</a>`;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Enviar briefing';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
