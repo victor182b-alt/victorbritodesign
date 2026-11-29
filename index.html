@@ -630,9 +630,20 @@
       /* foto vem primeiro, na largura toda */
       /* foto vem primeiro, na largura toda (Figma: 350x223, imagem de 252px de altura centrada) */
       .hero__inner { gap: 24px; }
-      .hero__image { order: -1; align-self: stretch; width: 100%; max-width: none; aspect-ratio: 350 / 223; }
-      .hero__image img { top: -10.26%; height: 113%; object-position: 50% 50%; } /* Figma: imagem 23px acima do topo do quadro de 223px */
-      .hero__title { font-size: 28px; }
+      /*
+        Figma (hero 29/11, versão 2): foto mais baixa (350x211) e o título sobe 16px por cima
+        do degradê da base, fundindo a foto no texto. A imagem tem 252px de altura, 23px acima do quadro.
+      */
+      .hero__inner { gap: 0; }
+      .hero__image { order: -1; align-self: stretch; width: 100%; max-width: none; aspect-ratio: 350 / 211; margin-bottom: -16px; }
+      .hero__image img { top: -10.84%; height: 119.42%; object-position: 50% 50%; }
+      .hero__main { position: relative; z-index: 1; }
+      .hero__title { font-size: min(32px, 9.3vw); line-height: 1.05; } /* 32px; encolhe só em telas abaixo de ~345px para "Product Designer." caber */
+      .hero__line + .hero__line { margin-top: 8px; }
+      /* 36px sobre o título de 32px; caixa de ~42px como no Figma, ainda com a serifa inteira */
+      .rotator__words { font-size: 1.125em; line-height: 1.14; }
+      .hero__content { gap: 16px; } /* Figma: parágrafo ~14px abaixo da caixa da palavra */
+      .hero__actions { gap: 16px; }
       .hero__text { font-size: 18px; }
       .hero__body { gap: 24px; }
       /* as três estatísticas continuam lado a lado, menores */
@@ -706,7 +717,7 @@
           <div class="hero__content">
             <h1 class="hero__title" data-reveal style="--delay: .1s">
               <span class="sr-only">Victor Brito, Product, UX/UI e Visual Designer.</span>
-              <span aria-hidden="true"><span class="hero__line">Victor Brito, <span class="rotator" data-rotator="Visual|UX/UI|Product"><span class="rotator__words"><span class="rotator__word">Visual</span></span>,<span class="rotator__handle"></span><span class="rotator__handle"></span><span class="rotator__handle"></span></span></span> Designer.</span>
+              <span aria-hidden="true"><span class="hero__line">Victor Brito,</span><span class="hero__line"><span class="rotator" data-rotator="Visual|UX/UI|Product"><span class="rotator__words"><span class="rotator__word">Visual</span></span><span class="rotator__handle"></span><span class="rotator__handle"></span><span class="rotator__handle"></span></span> Designer.</span></span>
             </h1>
             <div class="hero__body">
               <p class="hero__text" data-reveal style="--delay: .25s">Apaixonado por criar interfaces intuitivas e atraentes que melhoram a experiência do usuário e geram impacto no negócio.</p>
