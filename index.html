@@ -218,6 +218,13 @@
     .rotator__word.is-leaving { position: absolute; top: 0; left: 0; }
     .rotator__char {
       display: inline-block;
+      /*
+        Safari (iPhone) desenha cada letra animada numa camada do tamanho da caixa dela e corta
+        o que passa disso — a inclinação do itálico e as serifas. A folga interna aumenta essa
+        camada, e a margem negativa devolve o espaçamento original entre as letras.
+      */
+      padding: .15em .25em;
+      margin: -.15em -.25em;
       transform: translateY(var(--y, 0));
       transition: transform .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0s), opacity .7s ease var(--d, 0s);
     }
