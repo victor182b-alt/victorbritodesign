@@ -105,15 +105,28 @@
       font: inherit;
       font-size: 16px;
       color: var(--color-text);
-      background: rgba(255, 255, 255, .04);
+      background-color: rgba(255, 255, 255, .04);
       border: 1px solid var(--color-border);
       border-radius: 12px;
       transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
     }
     .input::placeholder { color: rgba(255, 255, 255, .35); }
     .input:hover { border-color: rgba(255, 255, 255, .28); }
-    .input:focus { outline: none; border-color: var(--color-primary); background: rgba(5, 9, 255, .06); box-shadow: 0 0 0 4px rgba(5, 9, 255, .25); }
+    .input:focus { outline: none; border-color: var(--color-primary); background-color: rgba(5, 9, 255, .06); box-shadow: 0 0 0 4px rgba(5, 9, 255, .25); }
     textarea.input { min-height: 132px; resize: vertical; line-height: 1.5; }
+    /* select: seta própria com o mesmo respiro de 16px do texto, e lista de opções escura */
+    select.input {
+      appearance: none; -webkit-appearance: none;
+      padding-right: 48px;
+      cursor: pointer;
+      color-scheme: dark;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-opacity='.6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 20px;
+    }
+    select.input:invalid, select.input.is-empty { color: rgba(255, 255, 255, .35); }
+    select.input option { background: #141414; color: #fff; }
     .field.is-invalid .input { border-color: #ff5c5c; }
 
     /* opções em checkbox, duas colunas */
@@ -334,6 +347,12 @@
           .map(([k, label]) => `*${label}:* ${data[k]}`).join('\n\n');
         return `https://api.whatsapp.com/send/?phone=${WHATSAPP}&text=${encodeURIComponent(text)}`;
       };
+
+      /* select sem escolha fica com cor de placeholder */
+      const selects = form.querySelectorAll('select');
+      const paintSelects = () => selects.forEach(s => s.classList.toggle('is-empty', !s.value));
+      paintSelects();
+      form.addEventListener('change', paintSelects);
 
       form.addEventListener('input', e => e.target.closest('.field')?.classList.remove('is-invalid'));
 
