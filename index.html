@@ -7,7 +7,7 @@
   <title>Victor Brito — Product, UX e Visual Designer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Iosevka+Charon+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Iosevka+Charon+Mono:wght@700&family=Libertinus+Serif:ital,wght@1,700&display=swap" rel="stylesheet">
   <style>
     :root {
       --color-bg: #0a0a0a;
@@ -143,14 +143,114 @@
       display: block;
       transition: transform .8s cubic-bezier(.2, .7, .2, 1);
     }
+    /*
+      Foto em duas camadas (Figma): o fundo original a 50% e o recorte da pessoa por cima,
+      com um degradê que dissolve a base da foto no preto.
+    */
+    .hero__image { background: var(--color-bg); }
+    .hero__image .hero__photo-bg { opacity: .5; }
+    .hero__image img { object-position: 50% 38%; }
     .hero__image::after {
       content: "";
       position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, rgba(10, 10, 10, 0) 21.222%, rgba(10, 10, 10, .6));
+      inset: auto 0 0;
+      height: 50%;
+      background: linear-gradient(to top, #0a0a0a, rgba(10, 10, 10, 0));
       pointer-events: none;
     }
     .hero__image:hover img { transform: scale(1.04); }
+
+    /*
+      Título com a palavra que troca (Visual → UX/UI → Product). A palavra usa outra fonte de
+      propósito e fica dentro de uma caixa de seleção com três "alças" que andam pelo contorno.
+    */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .hero__line { display: block; white-space: nowrap; }
+    .rotator {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      padding: 0 .1em 0 .06em;
+      border: .5px solid rgba(255, 255, 255, .5);
+      border-radius: 4px;
+      line-height: 1.1;
+    }
+    .rotator__words {
+      position: relative;
+      display: inline-block;
+      font-family: 'Libertinus Serif', Georgia, serif;
+      font-size: 1.2857em; /* Figma: 36px sobre um título de 28px */
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+      /* máscara só na vertical: as letras entram por baixo, o itálico pode sair pelos lados */
+      clip-path: inset(0 -.08em 0 -.4em);
+      transition: width .6s cubic-bezier(.65, 0, .35, 1);
+    }
+    .rotator__word { display: inline-block; padding-right: .04em; }
+    /* a palavra que sai fica sobreposta; a que entra ocupa o fluxo (e define a linha de base) */
+    .rotator__word.is-leaving { position: absolute; top: 0; left: 0; }
+    .rotator__char {
+      display: inline-block;
+      transform: translateY(var(--y, 0));
+      transition: transform .7s cubic-bezier(.2, .8, .2, 1) var(--d, 0s), opacity .7s ease var(--d, 0s);
+    }
+    .rotator__handle {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 3px;
+      margin: -1.5px 0 0 -1.5px;
+      background: #848484;
+      will-change: transform;
+    }
+
+    /*
+      Planeta (Figma "Frame 158"): três círculos desfocados e concêntricos. O anel branco fica
+      por baixo do brilho azul, que o tinge de lilás; o corpo preto vem por cima.
+      --d é o diâmetro do corpo; tudo escala a partir dele.
+      Os círculos são PNGs pequenos já desfocados (assets/planeta/*.png), ampliados no CSS:
+      o desfoque não perde nada ao ampliar e o navegador não precisa recalcular um blur de
+      ~3700px a cada repintura do hero (era o que fazia a animação engasgar).
+    */
+    .hero { position: relative; isolation: isolate; }
+    .hero > .container { position: relative; z-index: 1; }
+    .planet {
+      --d: 460px;
+      position: absolute;
+      left: 50%;
+      /* quanto do corpo aparece acima da base da seção (Figma mobile: 96px) */
+      top: calc(100% - var(--peek, 96px));
+      width: 0;
+      height: 0;
+      margin-top: calc(var(--d) / 2);
+      pointer-events: none;
+    }
+    .planet img {
+      position: absolute;
+      max-width: none;
+      width: calc(var(--d) * var(--k));
+      height: auto;
+      left: calc(var(--d) * var(--k) / -2);
+      top: calc(var(--d) * var(--k) / -2);
+    }
+    .planet__ring { --k: 1.3748; }
+    .planet__glow { --k: 3.3236; }
+    .planet__body { --k: 1.117; }
+    /* Figma desktop (1280px): corpo de 1120px aparecendo 126px acima da base do hero */
+    .hero .planet { --d: clamp(460px, 87.5vw, 1260px); --peek: clamp(96px, 9.85vw, 140px); }
+
+    /* Foto do hero no desktop (Figma: imagem de 419x630 sobre o quadro de 308x463, mais fechada no rosto) */
+    .hero__image img { left: -21.43%; top: -29.59%; width: 136.04%; height: 136.07%; object-position: 50% 50%; }
 
     /* Statistics */
     .stats {
@@ -216,6 +316,9 @@
     /* Experiência (seção clara) */
     .section--light { background: #ffffff; color: #0a0a0a; }
     .section--light .section__text { color: rgba(10, 10, 10, .75); }
+    /* Projetos em fundo claro: os cards continuam escuros e o texto deles segue branco */
+    .section--light .project-card { color: var(--color-text); border-color: rgba(10, 10, 10, .08); }
+    .section--light .project-card:hover { border-color: rgba(10, 10, 10, .2); }
 
     /*
       Ticker de logos (estilo Framer Ticker): faixa infinita com velocidade constante,
@@ -473,6 +576,7 @@
       .hero__inner { flex-direction: column; gap: 48px; }
       .hero__main { width: 100%; }
       .hero__image { flex: none; aspect-ratio: 348 / 393; max-width: 400px; width: 100%; }
+      .hero__image img { left: 0; top: 0; width: 100%; height: 100%; object-position: 50% 38%; }
       .testimonials__grid { grid-template-columns: 1fr; max-width: 584px; margin: 0 auto; }
 
       /* em telas menores o enquadramento fixo distorce a imagem: volta para "cover" mantendo o foco */
@@ -493,7 +597,10 @@
       .hero__inner { gap: 32px; }
       .hero__main { gap: 40px; }
       /* foto vem primeiro, na largura toda */
-      .hero__image { order: -1; align-self: center; width: 200px; aspect-ratio: 200 / 167; }
+      /* foto vem primeiro, na largura toda (Figma: 350x223, imagem de 252px de altura centrada) */
+      .hero__inner { gap: 24px; }
+      .hero__image { order: -1; align-self: stretch; width: 100%; max-width: none; aspect-ratio: 350 / 223; }
+      .hero__image img { top: -4.43%; height: 113%; object-position: 50% 50%; }
       .hero__title { font-size: 28px; }
       .hero__text { font-size: 18px; }
       .hero__body { gap: 24px; }
@@ -566,7 +673,10 @@
       <div class="container hero__inner">
         <div class="hero__main">
           <div class="hero__content">
-            <h1 class="hero__title" data-reveal style="--delay: .1s">Victor Brito, Product, UX e Visual Designer.</h1>
+            <h1 class="hero__title" data-reveal style="--delay: .1s">
+              <span class="sr-only">Victor Brito, Product, UX/UI e Visual Designer.</span>
+              <span aria-hidden="true"><span class="hero__line">Victor Brito, <span class="rotator" data-rotator="Visual|UX/UI|Product"><span class="rotator__words"><span class="rotator__word">Visual</span></span>,<span class="rotator__handle"></span><span class="rotator__handle"></span><span class="rotator__handle"></span></span></span> Designer.</span>
+            </h1>
             <div class="hero__body">
               <p class="hero__text" data-reveal style="--delay: .25s">Apaixonado por criar interfaces intuitivas e atraentes que melhoram a experiência do usuário e geram impacto no negócio.</p>
               <div class="hero__actions" data-reveal style="--delay: .4s">
@@ -593,12 +703,18 @@
         </div>
 
         <figure class="hero__image" data-reveal="zoom" style="--delay: .2s">
-          <img src="assets/foto-perfil.png" alt="Foto de Victor Brito sorrindo, de óculos e camiseta preta" width="1024" height="1024">
+          <img class="hero__photo-bg" src="assets/hero/foto-fundo.jpg" alt="" width="1100" height="1043">
+          <img class="hero__photo" src="assets/hero/foto-recorte.png" alt="Foto de Victor Brito sorrindo, de óculos e camiseta preta" width="1100" height="1043">
         </figure>
+      </div>
+      <div class="planet" aria-hidden="true">
+        <img src="assets/planeta/anel.png" alt="" class="planet__ring" width="360" height="360">
+        <img src="assets/planeta/brilho.png" alt="" class="planet__glow" width="320" height="320">
+        <img src="assets/planeta/corpo.png" alt="" class="planet__body" width="400" height="400">
       </div>
     </section>
 
-    <section class="section section--alt" id="projetos" aria-labelledby="projetos-titulo">
+    <section class="section section--light" id="projetos" aria-labelledby="projetos-titulo">
       <div class="container">
         <div class="section__header" data-reveal>
           <h2 class="section__title" id="projetos-titulo">Projetos em destaque</h2>
@@ -938,6 +1054,97 @@ Sua colaboração eficaz e compromisso com a excelência em suas entregas de pro
       }, { threshold: 0.5 });
 
       counters.forEach(el => counterObserver.observe(el));
+    })();
+
+    /*
+      Título do hero: a palavra troca a cada poucos segundos. As letras da palavra atual saem
+      para cima e as da próxima sobem de baixo, uma a uma, dentro de uma máscara; a caixa
+      acompanha a largura da palavra nova. As três alças andam pelo contorno da caixa.
+    */
+    (function () {
+      const rot = document.querySelector('[data-rotator]');
+      if (!rot) return;
+      const words = rot.dataset.rotator.split('|');
+      const box = rot.querySelector('.rotator__words');
+      let current = box.querySelector('.rotator__word');
+      let index = 0;
+
+      const split = (el, text) => {
+        el.textContent = '';
+        [...text].forEach(ch => {
+          const span = document.createElement('span');
+          span.className = 'rotator__char';
+          span.textContent = ch;
+          el.appendChild(span);
+        });
+        return [...el.children];
+      };
+      const fit = () => { box.style.width = current.offsetWidth + 'px'; };
+
+      split(current, words[0]);
+      fit();
+      // a fonte serifada carrega depois: mede de novo quando ela chegar
+      if (document.fonts) document.fonts.load('italic 700 1em "Libertinus Serif"').then(fit).catch(() => {});
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(current);
+      window.addEventListener('resize', fit);
+
+      function next() {
+        index = (index + 1) % words.length;
+        const incoming = document.createElement('span');
+        incoming.className = 'rotator__word';
+        const chars = split(incoming, words[index]);
+        chars.forEach(c => { c.style.transition = 'none'; c.style.setProperty('--y', '110%'); c.style.opacity = '0'; });
+        current.classList.add('is-leaving');
+        box.appendChild(incoming);
+        void incoming.offsetWidth; // aplica a posição inicial antes de animar
+
+        [...current.children].forEach((c, k) => {
+          c.style.setProperty('--d', (k * .025) + 's');
+          c.style.setProperty('--y', '-110%');
+          c.style.opacity = '0';
+        });
+        chars.forEach((c, k) => {
+          c.style.transition = '';
+          c.style.setProperty('--d', (.18 + k * .04) + 's');
+          c.style.setProperty('--y', '0%');
+          c.style.opacity = '1';
+        });
+
+        const outgoing = current;
+        current = incoming;
+        fit();
+        setTimeout(() => outgoing.remove(), 1200);
+      }
+      setInterval(() => { if (!document.hidden) next(); }, 2800);
+
+      // Alças: percorrem o contorno no mesmo sentido, mantendo o espaçamento do Figma
+      const handles = [...rot.querySelectorAll('.rotator__handle')];
+      const starts = [.047, .417, .663];
+      const LAP = 16000;
+      let visible = true;
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(rot);
+
+      function pointAt(t, w, h) {
+        let s = (t % 1) * 2 * (w + h);
+        if (s < w) return [s, 0];
+        s -= w;
+        if (s < h) return [w, s];
+        s -= h;
+        if (s < w) return [w - s, h];
+        s -= w;
+        return [0, h - s];
+      }
+      function frame(now) {
+        if (visible) {
+          const w = rot.clientWidth, h = rot.clientHeight;
+          handles.forEach((el, i) => {
+            const [x, y] = pointAt(starts[i] + now / LAP, w, h);
+            el.style.transform = `translate(${x}px, ${y}px)`;
+          });
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
     })();
   </script>
   <script src="assets/menu.js"></script>

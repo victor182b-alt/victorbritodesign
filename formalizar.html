@@ -85,6 +85,23 @@
       border-radius: 16px;
     }
 
+    /*
+      Seções de leitura em fundo claro (problema → a nova LP). O hero, os resultados e o
+      CTA seguem escuros, no mesmo ritmo escuro → claro → escuro da home.
+      Os mockups (celular, notebook, cena da nova LP) continuam escuros como objetos.
+    */
+    .section--light {
+      --color-text: #0a0a0a;
+      --color-text-muted: rgba(10, 10, 10, .7);
+      --color-border: rgba(10, 10, 10, .08);
+      --color-card: #f4f4f5;
+      --color-card-border: rgba(10, 10, 10, .08);
+      background: #ffffff;
+      color: var(--color-text);
+    }
+    .section--light .about__text p { color: rgba(10, 10, 10, .8); }
+    .section--light .hypotheses li::before { color: rgba(10, 10, 10, .4); }
+
     /* Celular com a LP rolando dentro da tela */
     .phone {
       --pw: 260px;
@@ -575,7 +592,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="problema-titulo">
+    <section class="section section--light" aria-labelledby="problema-titulo">
       <div class="container">
         <div class="about">
           <h2 class="about__title" id="problema-titulo">Uma Landing Page que podia converter mais</h2>
@@ -586,7 +603,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="diagnostico-titulo">
+    <section class="section section--light" aria-labelledby="diagnostico-titulo">
       <div class="container stack">
         <div class="section__header">
           <h2 class="section__title" id="diagnostico-titulo">O que os dados mostraram</h2>
@@ -616,7 +633,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="ergonomia-titulo">
+    <section class="section section--light" aria-labelledby="ergonomia-titulo">
       <div class="container stack">
         <div class="section__header">
           <h2 class="section__title" id="ergonomia-titulo">Pensado para o polegar</h2>
@@ -628,7 +645,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="decisoes-titulo">
+    <section class="section section--light" aria-labelledby="decisoes-titulo">
       <div class="container stack">
         <div class="section__header">
           <h2 class="section__title" id="decisoes-titulo">Do diagnóstico ao layout</h2>
@@ -654,7 +671,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="solucao-titulo">
+    <section class="section section--light" aria-labelledby="solucao-titulo">
       <div class="container stack">
         <div class="section__header">
           <h2 class="section__title" id="solucao-titulo">A nova LP</h2>

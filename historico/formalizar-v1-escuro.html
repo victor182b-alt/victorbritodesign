@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <base href="/">
+  <meta name="robots" content="noindex">
+  <!-- Histórico: Formalizar todo em fundo escuro (até eb02e2c, 29/11/2026) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page Formalizar — Victor Brito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #0a0a0a;
+      --color-bg-alt: #040505;
+      --color-text: #ffffff;
+      --color-text-muted: rgba(255, 255, 255, .7);
+      --color-border: rgba(255, 255, 255, .08);
+      --color-primary: #0509ff;
+      --color-card: rgba(255, 255, 255, .04);
+      --color-card-border: rgba(255, 255, 255, .12);
+      --stage-bg: linear-gradient(180deg, #05216b 0%, #12172a 100%);
+      --container: 1008px;
+      --gutter: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--color-bg-alt);
+      color: var(--color-text);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: calc(var(--container) + var(--gutter) * 2);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-primary);
+      color: var(--color-text);
+      font-weight: 700;
+      border: 1px solid transparent;
+      border-radius: 360px;
+      white-space: nowrap;
+    }
+    .btn:hover { filter: brightness(1.15); }
+    .btn--outline { background: transparent; border-color: var(--color-text); }
+    .btn--outline:hover { filter: none; background: rgba(255, 255, 255, .08); }
+
+    /* Header (mesmo do index) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--color-bg);
+      padding: 12px 0;
+    }
+    .header { display: flex; align-items: center; justify-content: space-between; }
+    .header__logo img { width: 40px; height: 40px; }
+    .nav { display: flex; align-items: center; gap: 24px; font-size: 14px; }
+    .nav__link:hover { opacity: .75; }
+    .nav .btn { width: 88px; padding: 4px 6px; font-size: 14px; }
+
+    /* Seções */
+    .section { padding: 80px 0; }
+    .stack { display: flex; flex-direction: column; gap: 48px; }
+    .section__header { display: flex; flex-direction: column; gap: 16px; }
+    .section__title { margin: 0; font-size: 40px; font-weight: 900; line-height: 1.1; }
+    .section__text { margin: 0; max-width: 760px; font-size: 18px; line-height: 1.4; color: var(--color-text-muted); }
+
+    .card {
+      background: var(--color-card);
+      border: 1px solid var(--color-card-border);
+      border-radius: 16px;
+    }
+
+    /* Celular com a LP rolando dentro da tela */
+    .phone {
+      --pw: 260px;
+      flex: none;
+      width: var(--pw);
+      aspect-ratio: 250 / 520;
+      padding: calc(var(--pw) * .035);
+      background: #0f0f12;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: calc(var(--pw) * .16);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, .45);
+    }
+    .phone__screen {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      border-radius: calc(var(--pw) * .125);
+      background: #3f4658;
+    }
+    /* Barra de status do iPhone, na cor do topo de cada LP */
+    .status {
+      position: relative;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: calc(var(--pw) * .108);
+      padding: 0 calc(var(--pw) * .075);
+      background: #3f4658;
+      color: #fff;
+      font-size: calc(var(--pw) * .046);
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+    .status--blue { background: #022869; }
+    .status--lp { background: #1b2130; }
+    .status::after {
+      content: '';
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      width: 30%;
+      height: 60%;
+      background: #000;
+      border-radius: 999px;
+      transform: translateX(-50%);
+    }
+    .status svg { width: calc(var(--pw) * .2); height: calc(var(--pw) * .036); }
+    .phone__viewport { flex: 1; overflow: hidden; container-type: size; }
+    /* indicador de início do iPhone */
+    .phone__screen { position: relative; }
+    .phone__screen::after {
+      content: '';
+      position: absolute;
+      bottom: calc(var(--pw) * .025);
+      left: 50%;
+      width: 36%;
+      height: calc(var(--pw) * .014);
+      background: rgba(255, 255, 255, .85);
+      border-radius: 999px;
+      transform: translateX(-50%);
+    }
+    .phone__viewport img {
+      width: 100%;
+      height: auto;
+      animation: lpScroll 48s ease-in-out var(--scroll-delay, 0s) infinite alternate;
+    }
+    .phone__viewport.is-draggable { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .phone__viewport.is-dragging { cursor: grabbing; }
+    .phone__viewport.is-draggable img { animation: none; will-change: transform; pointer-events: none; }
+    @keyframes lpScroll {
+      0%, 8%    { transform: translateY(0); }
+      92%, 100% { transform: translateY(calc(-100% + 100cqh)); }
+    }
+
+    /* Hero */
+    .hero { padding: 80px 0 56px; }
+    .hero .stack { gap: 40px; }
+    .hero__media { margin: 0; overflow: hidden; border-radius: 24px; aspect-ratio: 2400 / 964; background: #0b1220; }
+    .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+
+    .back-link {
+      display: inline-flex;
+      align-self: flex-start;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+    }
+    .back-link:hover { color: var(--color-text); }
+    .intro { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+    .tag {
+      padding: 4px 12px;
+      background: rgba(45, 44, 45, .6);
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 360px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .intro__title { margin: 0; font-size: 72px; font-weight: 900; line-height: 1.1; }
+    .intro__text { margin: 0; max-width: 760px; font-size: 24px; line-height: 1.4; color: rgba(255, 255, 255, .8); }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 48px;
+      margin: 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, .15);
+    }
+    .facts dt { font-size: 12px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: rgba(255, 255, 255, .5); }
+    .facts dd { margin: 6px 0 0; font-size: 16px; font-weight: 700; line-height: 1.4; }
+
+    /* O problema */
+    .about { display: grid; grid-template-columns: 320px 1fr; gap: 72px; }
+    .about__title { margin: 0; font-size: 40px; font-weight: 900; line-height: 1.1; }
+    .about__text { display: flex; flex-direction: column; gap: 20px; }
+    .about__text p { margin: 0; font-size: 18px; line-height: 1.5; color: rgba(255, 255, 255, .8); }
+
+    /* Diagnóstico */
+    .heatmaps {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 32px;
+      margin: 0;
+      padding: 48px;
+      border-radius: 24px;
+    }
+    .heatmaps figure { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; }
+    .heatmap__crop {
+      position: relative;
+      display: block;
+      height: 527px;
+      aspect-ratio: var(--ratio);
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .heatmap__crop--thin { border-radius: 4px; }
+    /* --sx/--sy: fração visível; --tx/--ty: início do recorte (valores do Figma) */
+    .heatmap__crop img {
+      position: absolute;
+      left: calc(var(--tx, 0) / var(--sx, 1) * -100%);
+      top: calc(var(--ty, 0) / var(--sy, 1) * -100%);
+      width: calc(100% / var(--sx, 1));
+      height: calc(100% / var(--sy, 1));
+      max-width: none;
+    }
+    .heatmaps figcaption { font-size: 14px; font-weight: 700; color: var(--color-text-muted); text-align: center; }
+
+    .hypotheses { margin: 0; padding: 0; list-style: none; counter-reset: hip; }
+    .hypotheses li {
+      display: grid;
+      grid-template-columns: 56px 320px 1fr;
+      gap: 32px;
+      padding: 24px 0;
+      border-top: 1px solid var(--color-card-border);
+      counter-increment: hip;
+    }
+    .hypotheses li::before {
+      content: counter(hip, decimal-leading-zero);
+      font-size: 24px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, .5);
+    }
+    .hypotheses h3 { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.3; }
+    .hypotheses p { margin: 0; font-size: 18px; line-height: 1.4; color: var(--color-text-muted); }
+
+    /* Ergonomia */
+    .media { margin: 0; border-radius: 16px; overflow: hidden; }
+    .media img { width: 100%; height: auto; }
+
+    /* Decisões */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .decision { display: flex; flex-direction: column; gap: 12px; padding: 32px; }
+    .decision h3 { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.3; }
+    .decision p { margin: 0; font-size: 16px; line-height: 1.4; color: var(--color-text-muted); }
+
+    /*
+      A nova LP: cena com notebook e celular (referência: mockups de produto em fundo escuro
+      com brilho). Tudo é medido em cqw, então a composição escala inteira com a largura.
+    */
+    .showcase {
+      position: relative;
+      aspect-ratio: 1008 / 600;
+      overflow: hidden;
+      border-radius: 24px;
+      background:
+        radial-gradient(40% 55% at 80% 58%, rgba(5, 9, 255, .55), transparent 70%),
+        radial-gradient(30% 40% at 20% 20%, rgba(4, 247, 247, .08), transparent 70%),
+        linear-gradient(180deg, #070a1a 0%, #03040a 100%);
+      border: 1px solid var(--color-border);
+      container-type: inline-size;
+    }
+    /* anéis concêntricos atrás do celular */
+    .showcase__rings {
+      position: absolute;
+      top: 58%;
+      left: 80%;
+      width: 60cqw;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, transparent 0 6.4cqw, rgba(4, 247, 247, .1) 6.4cqw calc(6.4cqw + 1px));
+      -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+      mask-image: radial-gradient(circle, #000 30%, transparent 70%);
+      transform: translate(-50%, -50%);
+    }
+    .showcase__spark {
+      position: absolute;
+      width: 1.1cqw;
+      aspect-ratio: 1;
+      background: #fff;
+      opacity: .8;
+      clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+      animation: spark 3.2s ease-in-out var(--d, 0s) infinite;
+    }
+    @keyframes spark {
+      0%, 100% { opacity: .25; transform: scale(.7); }
+      50%      { opacity: .9;  transform: scale(1); }
+    }
+
+    /* no desktop os "slots" não existem: notebook e celular se posicionam na cena */
+    .showcase__slot { display: contents; }
+    .laptop { position: absolute; top: 8.2cqw; left: 9.2cqw; width: 65.9cqw; }
+    .laptop__lid {
+      padding: 1.1cqw;
+      background: #0c0d11;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 2.2cqw 2.2cqw .8cqw .8cqw;
+      box-shadow: 0 3cqw 6cqw rgba(0, 0, 0, .55);
+    }
+    .laptop__screen {
+      display: flex;
+      flex-direction: column;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: 1cqw 1cqw .3cqw .3cqw;
+      background: #1b2130;
+    }
+    .laptop__base {
+      position: relative;
+      width: 116%;
+      height: 1.5cqw;
+      margin-left: -8%;
+      background: linear-gradient(180deg, #3a3d46 0%, #1a1c22 60%, #0d0e12 100%);
+      border-radius: .3cqw .3cqw 2cqw 2cqw;
+    }
+    .laptop__base::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 14%;
+      height: 45%;
+      background: #0d0e12;
+      border-radius: 0 0 .8cqw .8cqw;
+      transform: translateX(-50%);
+    }
+    /* barra do navegador */
+    .browser { flex: none; background: #15171e; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+    .browser__tabs { display: flex; align-items: flex-end; gap: 1.6cqw; height: 2.6cqw; padding: 0 1.2cqw; }
+    .browser__dots { display: flex; gap: .55cqw; align-self: center; }
+    .browser__dots i { width: .8cqw; aspect-ratio: 1; border-radius: 50%; background: #ff5f57; }
+    .browser__dots i:nth-child(2) { background: #febc2e; }
+    .browser__dots i:nth-child(3) { background: #28c840; }
+    .browser__tab {
+      display: flex;
+      align-items: center;
+      gap: .6cqw;
+      height: 2cqw;
+      padding: 0 1cqw;
+      background: #232632;
+      border-radius: .6cqw .6cqw 0 0;
+      font-size: .95cqw;
+      color: rgba(255, 255, 255, .85);
+    }
+    .browser__tab::before { content: ''; width: .9cqw; aspect-ratio: 1; border-radius: 50%; background: #04f7f7; }
+    .browser__bar { display: flex; align-items: center; gap: 1.2cqw; height: 2.6cqw; padding: 0 1.2cqw; background: #232632; }
+    .browser__nav { display: flex; gap: .9cqw; font-size: 1.1cqw; color: rgba(255, 255, 255, .45); }
+    .browser__url {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: .6cqw;
+      height: 1.7cqw;
+      padding: 0 1cqw;
+      background: #15171e;
+      border-radius: 999px;
+      font-size: .95cqw;
+      color: rgba(255, 255, 255, .7);
+    }
+    .browser__url svg { width: .8cqw; height: .8cqw; }
+    .laptop__viewport { flex: 1; overflow: hidden; container-type: size; }
+    .laptop__viewport img {
+      width: 100%;
+      height: auto;
+      animation: lpScroll 40s ease-in-out -4s infinite alternate;
+    }
+
+    .showcase .phone {
+      --pw: 20.9cqw;
+      position: absolute;
+      right: 11cqw;
+      bottom: 4.5cqw;
+      box-shadow: 0 3cqw 6cqw rgba(0, 0, 0, .6), 0 0 0 .35cqw #1d1f26;
+    }
+
+    /* Resultados: big numbers */
+    .bignums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0; }
+    .bignum {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, .15);
+    }
+    .bignum dt { order: 2; font-size: 18px; font-weight: 700; }
+    .bignum dd {
+      order: 1;
+      margin: 0;
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -.03em;
+      color: #3b6cff;
+      font-variant-numeric: tabular-nums;
+    }
+    /* "+" e "%" menores, como no Figma */
+    .bignum dd small { font-size: .45em; letter-spacing: 0; }
+
+    /* CTA */
+    .cta { padding-bottom: 96px; text-align: center; }
+    .cta .section__header { align-items: center; margin-bottom: 24px; }
+    .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+    .cta__actions .btn { padding: 12px 16px; font-size: 18px; }
+
+    /* Footer */
+
+    @media (max-width: 900px) {
+      .about { grid-template-columns: 1fr; gap: 24px; }
+      .facts { grid-template-columns: repeat(2, 1fr); gap: 20px 16px; }
+      .hypotheses li { grid-template-columns: 1fr; gap: 8px; }
+      .heatmaps { align-items: flex-start; gap: 12px; padding: 24px 16px; }
+      .heatmap__crop { height: auto; width: 100%; }
+      /* flex-grow = largura/altura de cada recorte: as três imagens ficam com a mesma altura */
+      .heatmaps figure { flex: .5313 1 0; min-width: 0; }
+      .heatmaps figure:nth-child(2) { flex-grow: .5253; }
+      .heatmaps figure:nth-child(3) { flex-grow: .0968; }
+      .heatmaps figure:nth-child(3) figcaption { white-space: nowrap; }
+      .heatmaps figcaption { font-size: 12px; }
+      .bignums { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+      .bignum dd { font-size: 64px; }
+    }
+
+    /* Mobile (Figma: frame de 390px, margem de 20px) */
+    @media (max-width: 600px) {
+      :root { --gutter: 20px; }
+      .section { padding: 40px 0; }
+      .stack { gap: 32px; }
+      .hero { padding-top: 32px; }
+      .hero .stack { gap: 32px; }
+      .hero__media { aspect-ratio: 350 / 260; border-radius: 16px; }
+      /*
+        Cena do mockup no mobile (Figma): dois cards, o celular sozinho e depois o notebook.
+        Cada slot vira um card com o próprio brilho, e os cqw passam a valer pela largura dele.
+      */
+      .showcase {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        aspect-ratio: auto;
+        overflow: visible;
+        background: none;
+        border: 0;
+        border-radius: 0;
+      }
+      .showcase__rings, .showcase__spark { display: none; }
+      .showcase__slot {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        background:
+          radial-gradient(60% 55% at 50% 55%, rgba(5, 9, 255, .5), transparent 75%),
+          linear-gradient(180deg, #070a1a 0%, #03040a 100%);
+        border: 1px solid var(--color-border);
+        border-radius: 16px;
+        container-type: inline-size;
+      }
+      .showcase__slot--phone { aspect-ratio: 350 / 404; order: -1; }
+      .showcase__slot--laptop { aspect-ratio: 350 / 205; }
+      /* celular grande, centralizado e saindo pela base do card (Figma) */
+      .showcase .phone { --pw: 70.2cqw; top: 5.5cqw; right: auto; bottom: auto; left: 14.9cqw; }
+      .laptop { top: 4.3cqw; left: 10cqw; width: 80cqw; }
+      .browser__tabs, .browser__bar { height: 4.6cqw; }
+      .browser__dots i { width: 1.4cqw; }
+      .browser__tab, .browser__url { font-size: 1.9cqw; }
+      .browser__tab { height: 3.4cqw; }
+      .browser__url { height: 3cqw; }
+      .browser__nav { display: none; }
+      .intro__title { font-size: 40px; }
+      .intro__text { font-size: 18px; }
+      .section__title, .about__title { font-size: 28px; }
+      .section__text, .about__text p { font-size: 16px; }
+      .facts { grid-template-columns: 1fr; gap: 16px; }
+      .hypotheses h3 { font-size: 20px; }
+      .hypotheses p { font-size: 16px; }
+      .grid-2 { grid-template-columns: 1fr; gap: 16px; }
+      .decision { padding: 24px; }
+      .decision h3 { font-size: 20px; }
+      .bignums { gap: 32px 16px; }
+      .bignum dd { font-size: 48px; }
+      .bignum dt { font-size: 16px; }
+    }
+    /* mobile: botões empilhados, na largura toda */
+    @media (max-width: 600px) {
+      .cta__actions { flex-direction: column; }
+      .cta__actions .btn { width: 100%; }
+    }
+    /* Tipografia mobile um degrau menor; o corpo de texto segue em 16px */
+    @media (max-width: 600px) {
+      .hero { padding-bottom: 40px; }
+      .intro__title { font-size: 32px; }
+      .intro__text { font-size: 16px; }
+      .facts { flex-wrap: nowrap; gap: 16px; }
+      .facts > div { flex: 1 1 0; min-width: 0; }
+      .section__title, .about__title { font-size: 24px; }
+      .hypotheses h3, .decision h3 { font-size: 18px; }
+      .bignum dd { font-size: 40px; }
+      .cta__actions .btn { font-size: 16px; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/liquid-glass.css">
+  <link rel="stylesheet" href="assets/menu.css">
+  <link rel="stylesheet" href="assets/footer.css">
+</head>
+<body>
+  <!-- Ícones da barra de status dos celulares: sinal, Wi-Fi e bateria -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="status-icons" viewBox="0 0 66 12" fill="currentColor">
+      <rect x="0" y="7.5" width="3" height="4" rx=".8"/>
+      <rect x="4.5" y="5.5" width="3" height="6" rx=".8"/>
+      <rect x="9" y="3" width="3" height="8.5" rx=".8"/>
+      <rect x="13.5" y=".5" width="3" height="11" rx=".8"/>
+      <path d="M29 11.6l-2.4-2.8a3.6 3.6 0 0 1 4.8 0z"/>
+      <path d="M24.9 6.4a6.3 6.3 0 0 1 8.2 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M22.2 3.4a10.4 10.4 0 0 1 13.6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <rect x="41.5" y=".9" width="21" height="10.2" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45"/>
+      <rect x="43.4" y="2.8" width="17.2" height="6.4" rx="1.6"/>
+      <rect x="63.8" y="4" width="1.6" height="4" rx=".8" fill-opacity=".45"/>
+    </symbol>
+  </svg>
+
+  <div class="site-header">
+    <header class="container header">
+      <a href="index.html" class="header__logo" aria-label="Início">
+        <img src="assets/logo.png" alt="Logo Victor Brito" width="40" height="40">
+      </a>
+      <nav class="nav">
+        <a href="sobre.html" class="nav__link">Sobre mim</a>
+        <a href="links.html" class="nav__link">Links</a>
+        <a href="https://api.whatsapp.com/send/?phone=5511976625372&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" class="btn">Contato</a>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container stack">
+        <figure class="hero__media">
+          <img src="assets/formalizar/hero-mockup.jpg" alt="Nova LP Formalizar aberta em um celular e em um notebook sobre uma mesa" width="2400" height="964">
+        </figure>
+
+        <a href="index.html#projetos" class="back-link">← Voltar para projetos</a>
+
+        <div class="intro">
+          <span class="tag">UX/UI Design</span>
+          <h1 class="intro__title">Redesign da landing page de formalização</h1>
+          <p class="intro__text">O objetivo é capturar leads para o serviço de assessoria contábil da Contabilizei, com foco em profissionais autônomos.</p>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Cliente</dt><dd>Contabilizei</dd></div>
+          <div><dt>Tipo</dt><dd>Redesign de landing page</dd></div>
+          <div><dt>Entregas</dt><dd>Site no Framer</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="problema-titulo">
+      <div class="container">
+        <div class="about">
+          <h2 class="about__title" id="problema-titulo">Uma Landing Page que podia converter mais</h2>
+          <div class="about__text">
+            <p>A LP Formalizar já estava no ar havia alguns meses e, com base no time de negócios, era preciso um redesign de copy e de layout.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="diagnostico-titulo">
+      <div class="container stack">
+        <div class="section__header">
+          <h2 class="section__title" id="diagnostico-titulo">O que os dados mostraram</h2>
+          <p class="section__text">Gravações de sessão e mapas de calor do Microsoft Clarity, somados a uma análise heurística, identificaram 5 principais fricções.</p>
+        </div>
+        <div class="heatmaps card">
+          <figure>
+            <span class="heatmap__crop" style="--ratio: 280 / 527; --sx: .9688; --sy: .9687; --tx: .0156; --ty: .0157"><img src="assets/formalizar/heatmap-cliques-v1.png" alt="Mapa de cliques da hero atual, com cliques concentrados na foto da contadora" loading="lazy" width="340" height="640"></span>
+            <figcaption>Cliques na hero atual</figcaption>
+          </figure>
+          <figure>
+            <span class="heatmap__crop" style="--ratio: 280 / 533; --sx: .9301; --sy: .9318; --tx: .035; --ty: .0682"><img src="assets/formalizar/heatmap-cliques-v2.png" alt="Mapa de cliques da variação da hero, com cliques na foto e na legenda" loading="lazy" width="334" height="636"></span>
+            <figcaption>Cliques no CG</figcaption>
+          </figure>
+          <figure>
+            <span class="heatmap__crop heatmap__crop--thin" style="--ratio: 51 / 527; --sx: .9295; --sy: .9284; --tx: .0353; --ty: .0031"><img src="assets/formalizar/heatmap-rolagem.jpg" alt="Mapa de rolagem da LP: a atenção cai do vermelho no topo para o azul antes do formulário" loading="lazy" width="385" height="3983"></span>
+            <figcaption>Rolagem</figcaption>
+          </figure>
+        </div>
+        <ol class="hypotheses">
+          <li><h3>Não era mobile first</h3><p>97% das pessoas acessavam pelo celular, mas o layout tinha sido pensado para telas grandes.</p></li>
+          <li><h3>A foto chamava mais atenção que o CTA</h3><p>A foto da Thayna concentrava muitos dead clicks e rage clicks, mais que o texto e o botão.</p></li>
+          <li><h3>A legenda parecia um botão</h3><p>Pelo princípio da affordance, o caption tinha cara de elemento clicável e também recebia dead e rage clicks.</p></li>
+          <li><h3>As animações atrapalhavam</h3><p>Além de travar, mesmo funcionando como previsto elas cobriam parte do conteúdo, inclusive os CTAs para o formulário.</p></li>
+          <li><h3>O formulário estava longe demais</h3><p>Só 3,17% das pessoas rolavam até a seção do formulário.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ergonomia-titulo">
+      <div class="container stack">
+        <div class="section__header">
+          <h2 class="section__title" id="ergonomia-titulo">Pensado para o polegar</h2>
+          <p class="section__text">Usei o material da Nielsen Norman Group sobre como as pessoas seguram o celular (só a mão esquerda, as duas mãos ou só a direita). Também defini um viewport de 550 px, para que a primeira dobra apareça inteira para a maior parte dos usuários.</p>
+        </div>
+        <figure class="media">
+          <img src="assets/formalizar/ergonomia-nng.png" alt="Áreas de alcance do polegar no celular usando a mão esquerda, as duas mãos e a mão direita" loading="lazy" width="1600" height="860">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="decisoes-titulo">
+      <div class="container stack">
+        <div class="section__header">
+          <h2 class="section__title" id="decisoes-titulo">Do diagnóstico ao layout</h2>
+        </div>
+        <div class="grid-2">
+          <article class="decision card">
+            <h3>Componentes da Home SP</h3>
+            <p>A página da Home SP serviu de referência. Reaproveitar os componentes dela garantiu consistência, agilizou a entrega e aumentou a chance de bom desempenho.</p>
+          </article>
+          <article class="decision card">
+            <h3>Mais respiro entre as seções</h3>
+            <p>As páginas atuais pareciam espremidas. Usei o PicPay como referência de espaçamento e de bom uso de white space.</p>
+          </article>
+          <article class="decision card">
+            <h3>Continuidade entre os blocos</h3>
+            <p>Mais fluidez entre os elementos da página, seguindo o princípio da continuidade da Gestalt.</p>
+          </article>
+          <article class="decision card">
+            <h3>Performance em primeiro lugar</h3>
+            <p>Para garantir um bom LCP, a foto da Thayna ficou menor, o que também reduz a atenção que ela roubava do CTA. As imagens deixaram de ser superdimensionadas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="solucao-titulo">
+      <div class="container stack">
+        <div class="section__header">
+          <h2 class="section__title" id="solucao-titulo">A nova LP</h2>
+          <p class="section__text">Mobile first, com o formulário mais perto do topo e sem animações que não contribuíam para a navegação da página.</p>
+        </div>
+        <div class="showcase" role="img" aria-label="Nova LP Formalizar aberta em um notebook e em um celular, rolando do topo ao rodapé">
+          <span class="showcase__rings"></span>
+          <span class="showcase__spark" style="top: 84%; left: 8%; --d: -2s"></span>
+          <span class="showcase__spark" style="top: 70%; left: 60%; --d: -.6s"></span>
+          <div class="showcase__slot showcase__slot--laptop">
+          <div class="laptop">
+            <div class="laptop__lid">
+              <div class="laptop__screen">
+                <div class="browser">
+                  <div class="browser__tabs">
+                    <span class="browser__dots"><i></i><i></i><i></i></span>
+                    <span class="browser__tab">Contabilizei</span>
+                  </div>
+                  <div class="browser__bar">
+                    <span class="browser__nav">← → ↻</span>
+                    <span class="browser__url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>contabilizei.com.br/formalizar</span>
+                  </div>
+                </div>
+                <div class="laptop__viewport"><img src="assets/formalizar/lp-desktop.jpg" alt="" loading="lazy" width="960" height="2130"></div>
+              </div>
+            </div>
+            <div class="laptop__base"></div>
+          </div>
+          </div>
+          <div class="showcase__slot showcase__slot--phone">
+          <div class="phone">
+            <div class="phone__screen">
+              <div class="status status--lp"><span>9:41</span><svg aria-hidden="true"><use href="#status-icons"/></svg></div>
+              <div class="phone__viewport" data-drag-scroll><img src="assets/formalizar/lp-mobile.jpg" draggable="false" alt="" loading="lazy" width="336" height="4096"></div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="resultados-titulo">
+      <div class="container stack">
+        <div class="section__header">
+          <h2 class="section__title" id="resultados-titulo">Resultados</h2>
+          <p class="section__text">A principal métrica de sucesso é a conversão de usuário em contato pelo formulário.</p>
+        </div>
+        <dl class="bignums">
+          <div class="bignum"><dt>User → contato</dt><dd aria-label="+150%"><small aria-hidden="true">+</small><span data-count="150" aria-hidden="true">150</span><small aria-hidden="true">%</small></dd></div>
+          <div class="bignum"><dt>MQL</dt><dd aria-label="+94%"><small aria-hidden="true">+</small><span data-count="94" aria-hidden="true">94</span><small aria-hidden="true">%</small></dd></div>
+          <div class="bignum"><dt>Users → venda</dt><dd aria-label="+53%"><small aria-hidden="true">+</small><span data-count="53" aria-hidden="true">53</span><small aria-hidden="true">%</small></dd></div>
+          <div class="bignum"><dt>Venda</dt><dd aria-label="+25%"><small aria-hidden="true">+</small><span data-count="25" aria-hidden="true">25</span><small aria-hidden="true">%</small></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section cta" aria-labelledby="cta-titulo">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title" id="cta-titulo">Gostou do projeto?</h2>
+          <p class="section__text">Veja outros trabalhos ou vamos conversar sobre o seu.</p>
+        </div>
+        <div class="cta__actions">
+          <a href="index.html#projetos" class="btn">Ver outros projetos</a>
+          <a href="https://api.whatsapp.com/send/?phone=5511976625372&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" class="btn btn--outline">Contato</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__main">
+        <a href="index.html" class="footer__brand" aria-label="Victor Brito, início">
+          <img src="assets/logo.png" alt="" width="40" height="40">
+          <span><span class="footer__name">Victor Brito</span><span class="footer__role">Product, UX e Visual Designer</span></span>
+        </a>
+        <nav class="footer__nav" aria-label="Rodapé">
+          <a href="index.html#projetos">Projetos</a>
+          <a href="sobre.html">Sobre mim</a>
+          <a href="links.html">Links</a>
+        </nav>
+        <div class="footer__social">
+          <a href="https://www.linkedin.com/in/victor-brito-designer/" target="_blank" rel="noopener"><img src="assets/icon-linkedin.svg" alt="LinkedIn" width="32" height="32"></a>
+          <a href="https://api.whatsapp.com/send/?phone=5511976625372&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener"><img src="assets/icon-whatsapp.svg" alt="WhatsApp" width="32" height="32"></a>
+          <a href="mailto:victor182b@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio"><img src="assets/icon-email.svg" alt="Email" width="32" height="32"></a>
+          <a href="https://www.instagram.com/victorbritodesign" target="_blank" rel="noopener"><img src="assets/icon-instagram.svg" alt="Instagram" width="32" height="32"></a>
+        </div>
+      </div>
+      <div class="footer__divider"></div>
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2026 Victor Brito</p>
+        <a href="#" class="footer__top"><span class="footer__top-label">Voltar ao topo</span><span class="footer__top-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const header = document.querySelector('.site-header');
+      const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      /*
+        LP dentro do celular: rola sozinha (ida e volta, com pausa nas pontas) e dá para arrastar.
+        Ao soltar, segue com inércia e, depois de alguns segundos parada, volta a rolar sozinha.
+        No toque, ao chegar no topo ou no fim da LP, o arraste passa a rolar a página.
+      */
+      document.querySelectorAll('[data-drag-scroll]').forEach(view => {
+        const img = view.querySelector('img');
+        const AUTO_MS = 40000, END_PAUSE = 3500, IDLE_RESUME = 2500;
+        let max = 0, pos = 0, dir = 1, speed = 0, vel = 0;
+        let mode = 'auto', pauseUntil = performance.now() + 4000, idleUntil = 0;
+        let pointer = null, lastY = 0, lastT = 0, visible = false, raf = 0, prev = 0;
+
+        const measure = () => { max = Math.max(0, img.offsetHeight - view.clientHeight); pos = Math.min(pos, max); paint(); };
+        const paint = () => { img.style.transform = `translate3d(0, ${-pos}px, 0)`; };
+        view.classList.add('is-draggable');
+
+        const frame = now => {
+          const dt = Math.min(now - prev, 64); prev = now;
+          if (mode === 'inertia') {
+            pos += vel * dt; vel *= Math.exp(-dt / 325);
+            if (pos <= 0 || pos >= max) { pos = Math.min(Math.max(pos, 0), max); vel = 0; }
+            if (Math.abs(vel) < .02) { mode = 'idle'; idleUntil = now + IDLE_RESUME; }
+          } else if (mode === 'idle' && now > idleUntil) {
+            mode = 'auto'; speed = 0;
+            if (pos >= max) dir = -1; else if (pos <= 0) dir = 1;
+          } else if (mode === 'auto' && max > 0 && now > pauseUntil) {
+            const target = max / AUTO_MS;
+            const left = dir > 0 ? max - pos : pos;
+            const ease = Math.min(1, left / (max * .06) + .08); /* desacelera perto das pontas */
+            speed += (target - speed) * Math.min(1, dt / 600);
+            pos += dir * speed * ease * dt;
+            if (pos >= max || pos <= 0) {
+              pos = Math.min(Math.max(pos, 0), max);
+              dir = pos >= max ? -1 : 1; speed = 0; pauseUntil = now + END_PAUSE;
+            }
+          }
+          paint();
+          raf = visible ? requestAnimationFrame(frame) : 0;
+        };
+        const start = () => { if (!raf && visible) { prev = performance.now(); raf = requestAnimationFrame(frame); } };
+
+        view.addEventListener('pointerdown', e => {
+          if (pointer !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;
+          pointer = e.pointerId; mode = 'drag'; vel = 0;
+          lastY = e.clientY; lastT = e.timeStamp;
+          try { view.setPointerCapture(e.pointerId); } catch (err) {}
+          view.classList.add('is-dragging');
+        });
+        view.addEventListener('pointermove', e => {
+          if (e.pointerId !== pointer) return;
+          const dy = e.clientY - lastY, dt = Math.max(e.timeStamp - lastT, 1);
+          lastY = e.clientY; lastT = e.timeStamp;
+          const next = pos - dy;
+          const clamped = Math.min(Math.max(next, 0), max);
+          if (e.pointerType !== 'mouse' && next !== clamped) window.scrollBy(0, next - clamped);
+          pos = clamped;
+          vel = vel * .6 + (-dy / dt) * .4;
+          paint();
+        });
+        const release = e => {
+          if (e.pointerId !== pointer) return;
+          pointer = null; mode = 'inertia';
+          if (e.timeStamp - lastT > 80) vel = 0; /* segurou parado antes de soltar */
+          view.classList.remove('is-dragging');
+        };
+        view.addEventListener('pointerup', release);
+        view.addEventListener('pointercancel', release);
+
+        new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); }).observe(view);
+        if (img.complete) measure(); else img.addEventListener('load', measure);
+        window.addEventListener('resize', measure);
+      });
+
+      /* Big numbers dos resultados: contam do zero quando aparecem na tela */
+      const DURATION = 2000;
+      const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+      const countUp = el => {
+        const target = Number(el.dataset.count);
+        const start = performance.now();
+        const tick = now => {
+          const progress = Math.min((now - start) / DURATION, 1);
+          el.textContent = Math.round(target * easeOutCubic(progress));
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const counters = document.querySelectorAll('[data-count]');
+      counters.forEach(el => { el.textContent = '0'; });
+      const counterObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          countUp(entry.target);
+          counterObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.6 });
+      counters.forEach(el => counterObserver.observe(el));
+    })();
+  </script>
+  <script src="assets/menu.js"></script>
+  <script src="assets/liquid-glass.js"></script>
+</body>
+</html>
