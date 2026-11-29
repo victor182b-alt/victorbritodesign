@@ -7,8 +7,21 @@
   <title>Victor Brito — Product, UX e Visual Designer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Iosevka+Charon+Mono:wght@700&family=Libertinus+Serif:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Iosevka+Charon+Mono:wght@700&display=swap" rel="stylesheet">
+  <!-- Serifada da palavra do hero: hospedada no site (25 KB) e baixada logo no início -->
+  <link rel="preload" href="assets/fonts/libertinus-serif-bold-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    /*
+      "block": a palavra espera a fonte (pré-carregada, chega rápido) em vez de aparecer
+      primeiro em Georgia e pular de largura quando a serifada carrega.
+    */
+    @font-face {
+      font-family: 'Libertinus Serif';
+      font-style: italic;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/libertinus-serif-bold-italic-latin.woff2') format('woff2');
+    }
     :root {
       --color-bg: #0a0a0a;
       --color-bg-alt: #040505;
@@ -189,13 +202,18 @@
       font-size: 1.2857em; /* Figma: 36px sobre um título de 28px */
       font-style: italic;
       font-weight: 700;
-      line-height: 1.1;
+      /*
+        A caixa é a própria máscara. Com 1.1 as hastes e serifas altas (d, l, t, P) passavam da
+        linha e eram cortadas; 1.22 dá espaço para a letra inteira, e o corte fica exatamente
+        na borda da caixa (as letras entram pela base e saem pelo topo dela).
+        Nas laterais a máscara é folgada, para não cortar a inclinação do itálico.
+      */
+      line-height: 1.22;
       white-space: nowrap;
-      /* máscara só na vertical: as letras entram por baixo, o itálico pode sair pelos lados */
-      clip-path: inset(0 -.08em 0 -.4em);
+      clip-path: inset(0 -.2em 0 -.4em);
       transition: width .6s cubic-bezier(.65, 0, .35, 1);
     }
-    .rotator__word { display: inline-block; padding-right: .04em; }
+    .rotator__word { display: inline-block; padding-right: .1em; } /* inclui a inclinação da última letra na largura medida */
     /* a palavra que sai fica sobreposta; a que entra ocupa o fluxo (e define a linha de base) */
     .rotator__word.is-leaving { position: absolute; top: 0; left: 0; }
     .rotator__char {
@@ -1093,14 +1111,14 @@ Sua colaboração eficaz e compromisso com a excelência em suas entregas de pro
         const incoming = document.createElement('span');
         incoming.className = 'rotator__word';
         const chars = split(incoming, words[index]);
-        chars.forEach(c => { c.style.transition = 'none'; c.style.setProperty('--y', '110%'); c.style.opacity = '0'; });
+        chars.forEach(c => { c.style.transition = 'none'; c.style.setProperty('--y', '130%'); c.style.opacity = '0'; });
         current.classList.add('is-leaving');
         box.appendChild(incoming);
         void incoming.offsetWidth; // aplica a posição inicial antes de animar
 
         [...current.children].forEach((c, k) => {
           c.style.setProperty('--d', (k * .025) + 's');
-          c.style.setProperty('--y', '-110%');
+          c.style.setProperty('--y', '-130%');
           c.style.opacity = '0';
         });
         chars.forEach((c, k) => {
