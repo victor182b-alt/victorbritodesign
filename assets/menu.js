@@ -63,11 +63,11 @@
   menu.setAttribute('aria-label', 'Menu');
   menu.innerHTML = `
     <div class="mmenu__head">
-      <a href="index.html" aria-label="Início"><img src="assets/logo.png" alt="" width="40" height="40"></a>
+      <a href="index.html" aria-label="Início"><img src="assets/logo.webp" alt="" width="40" height="40"></a>
       <button type="button" class="menu-btn" aria-label="Fechar menu">${ICONS.close}</button>
     </div>
     <div class="mmenu__profile" style="--i: 1">
-      <img class="mmenu__photo" src="assets/foto-perfil.png" alt="Foto de Victor Brito" width="112" height="112">
+      <img class="mmenu__photo" src="assets/foto-perfil.webp" alt="Foto de Victor Brito" width="112" height="112">
       <div>
         <p class="mmenu__name">Victor Brito</p>
         <p class="mmenu__role">Product, UX e Visual Designer</p>

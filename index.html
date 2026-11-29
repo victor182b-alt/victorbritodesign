@@ -218,7 +218,7 @@
       Planeta (Figma "Frame 158"): três círculos desfocados e concêntricos. O anel branco fica
       por baixo do brilho azul, que o tinge de lilás; o corpo preto vem por cima.
       --d é o diâmetro do corpo; tudo escala a partir dele.
-      Os círculos são PNGs pequenos já desfocados (assets/planeta/*.png), ampliados no CSS:
+      Os círculos são imagens pequenas já desfocadas (assets/planeta/*.webp), ampliados no CSS:
       o desfoque não perde nada ao ampliar e o navegador não precisa recalcular um blur de
       ~3700px a cada repintura do hero (era o que fazia a animação engasgar).
     */
@@ -383,7 +383,7 @@
     .section--glow {
       background:
         linear-gradient(to bottom, rgba(10, 10, 10, 0) 28.668%, #0a0a0a 96.603%),
-        url("assets/BG.png") top center / 100% auto no-repeat,
+        url("assets/depoimentos-bg.webp") top center / 100% auto no-repeat,
         var(--color-bg);
     }
 
@@ -658,7 +658,7 @@
   <div class="site-header">
     <header class="container header">
       <a href="#" class="header__logo" aria-label="Início">
-        <img src="assets/logo.png" alt="Logo Victor Brito" width="40" height="40">
+        <img src="assets/logo.webp" alt="Logo Victor Brito" width="40" height="40">
       </a>
       <nav class="nav">
         <a href="sobre.html" class="nav__link">Sobre mim</a>
@@ -703,14 +703,14 @@
         </div>
 
         <figure class="hero__image" data-reveal="zoom" style="--delay: .2s">
-          <img class="hero__photo-bg" src="assets/hero/foto-fundo.jpg" alt="" width="1100" height="1043">
-          <img class="hero__photo" src="assets/hero/foto-recorte.png" alt="Foto de Victor Brito sorrindo, de óculos e camiseta preta" width="1100" height="1043">
+          <img class="hero__photo-bg" src="assets/hero/foto-fundo.webp" alt="" width="1100" height="1043">
+          <img class="hero__photo" src="assets/hero/foto-recorte.webp" fetchpriority="high" alt="Foto de Victor Brito sorrindo, de óculos e camiseta preta" width="1100" height="1043">
         </figure>
       </div>
       <div class="planet" aria-hidden="true">
-        <img src="assets/planeta/anel.png" alt="" class="planet__ring" width="360" height="360">
-        <img src="assets/planeta/brilho.png" alt="" class="planet__glow" width="320" height="320">
-        <img src="assets/planeta/corpo.png" alt="" class="planet__body" width="400" height="400">
+        <img src="assets/planeta/anel.webp" alt="" class="planet__ring" width="360" height="360">
+        <img src="assets/planeta/brilho.webp" alt="" class="planet__glow" width="320" height="320">
+        <img src="assets/planeta/corpo.webp" alt="" class="planet__body" width="400" height="400">
       </div>
     </section>
 
@@ -724,7 +724,7 @@
         <div class="projects">
           <a href="formalizar.html" class="project-card" data-reveal>
             <div class="project-card__media project-card__media--contabilizei" aria-hidden="true">
-              <img src="assets/mockup formalizar.png" alt="">
+              <img src="assets/mockup-formalizar.webp" alt="" loading="lazy" decoding="async" width="2000" height="804">
             </div>
             <span class="project-card__tag">UX/UI Design</span>
             <h3 class="project-card__title">Landing page de formalização</h3>
@@ -734,7 +734,7 @@
 
           <a href="tech-integra.html" class="project-card" data-reveal>
             <div class="project-card__media project-card__media--tech-integra" aria-hidden="true">
-              <img src="assets/Imagem do evento.jpg" alt="">
+              <img src="assets/tech-integra/evento-auditorio.webp" alt="" loading="lazy" decoding="async" width="1280" height="853">
             </div>
             <span class="project-card__tag">Identidade Visual</span>
             <h3 class="project-card__title">Evento Tech Integra</h3>
@@ -756,11 +756,11 @@
       <div class="ticker" data-ticker aria-label="Empresas com quem já trabalhei">
         <div class="ticker__track">
           <ul class="ticker__set">
-            <li><img src="assets/contabilizei-logo-fundo-transparente.png" alt="Contabilizei" width="194" height="93"></li>
-            <li><img src="assets/G4-master_logotipo_azul_rgb_flat.png" alt="G4" width="124" height="49"></li>
-            <li><img src="assets/Havanna_logo.png" alt="Havanna" width="194" height="53"></li>
-            <li><img src="assets/Logo Me Poupe.png" alt="Me Poupe!" width="195" height="53"></li>
-            <li><img src="assets/Logo Grupo Primo.png" alt="Grupo Primo" width="251" height="69"></li>
+            <li><img loading="lazy" decoding="async" src="assets/logos/contabilizei.webp" alt="Contabilizei" width="194" height="93"></li>
+            <li><img loading="lazy" decoding="async" src="assets/logos/g4.webp" alt="G4" width="124" height="49"></li>
+            <li><img loading="lazy" decoding="async" src="assets/logos/havanna.webp" alt="Havanna" width="194" height="53"></li>
+            <li><img loading="lazy" decoding="async" src="assets/logos/me-poupe.webp" alt="Me Poupe!" width="195" height="53"></li>
+            <li><img loading="lazy" decoding="async" src="assets/logos/grupo-primo.webp" alt="Grupo Primo" width="251" height="69"></li>
           </ul>
         </div>
       </div>
@@ -769,7 +769,7 @@
         <div class="timeline" data-reveal>
           <article class="timeline__company">
             <header class="timeline__header">
-              <img class="timeline__logo" src="assets/logo-C.jpg" alt="" width="48" height="48">
+              <img class="timeline__logo" loading="lazy" src="assets/logos/contabilizei-c.webp" alt="" width="48" height="48">
               <div>
                 <h3 class="timeline__name">Contabilizei</h3>
                 <p class="timeline__meta">Tempo integral · 4 a 10 m · Híbrido</p>
@@ -862,7 +862,7 @@ Sua colaboração eficaz e compromisso com a excelência em suas entregas de pro
     <div class="container">
       <div class="footer__main">
         <a href="index.html" class="footer__brand" aria-label="Victor Brito, início">
-          <img src="assets/logo.png" alt="" width="40" height="40">
+          <img src="assets/logo.webp" alt="" width="40" height="40">
           <span><span class="footer__name">Victor Brito</span><span class="footer__role">Product, UX e Visual Designer</span></span>
         </a>
         <nav class="footer__nav" aria-label="Rodapé">

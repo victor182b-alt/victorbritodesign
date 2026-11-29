@@ -93,6 +93,22 @@
     .media--square { aspect-ratio: 1; }
     .media--landscape { aspect-ratio: 3 / 2; }
 
+    /*
+      Seções de leitura e brindes em fundo claro (Uma marca própria → Brindes). O vídeo do hero,
+      as fotos de palco, os números e o CTA seguem escuros: ritmo escuro → claro → escuro
+      igual ao da home e do Formalizar. As fotos e a iconografia ficam como objetos sobre o claro.
+    */
+    .section--light {
+      --color-text: #0a0a0a;
+      --color-text-muted: rgba(10, 10, 10, .7);
+      --color-border: rgba(10, 10, 10, .08);
+      background: #ffffff;
+      color: var(--color-text);
+    }
+    .section--light .about__text p { color: rgba(10, 10, 10, .8); }
+    .section--light .eyebrow { color: rgba(10, 10, 10, .5); }
+    .section--light .media { background: #f4f4f5; }
+
     /* Hero */
     .hero { padding: 80px 0 56px; }
     .hero .stack { gap: 40px; }
@@ -244,7 +260,7 @@
   <div class="site-header">
     <header class="container header">
       <a href="index.html" class="header__logo" aria-label="Início">
-        <img src="assets/logo.png" alt="Logo Victor Brito" width="40" height="40">
+        <img src="assets/logo.webp" alt="Logo Victor Brito" width="40" height="40">
       </a>
       <nav class="nav">
         <a href="sobre.html" class="nav__link">Sobre mim</a>
@@ -278,7 +294,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="desafio-titulo">
+    <section class="section section--light" aria-labelledby="desafio-titulo">
       <div class="container stack">
         <div class="about">
           <div data-reveal>
@@ -291,24 +307,24 @@
           </div>
         </div>
         <figure class="media media--photo" data-reveal>
-          <img src="assets/Imagem do evento 2.jpg" alt="Equipe organizadora no palco do Tech Integra, com camisetas do evento" loading="lazy" width="2048" height="1365">
+          <img src="assets/tech-integra/evento-equipe.webp" alt="Equipe organizadora no palco do Tech Integra, com camisetas do evento" loading="lazy" width="2048" height="1365">
         </figure>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="iconografia-titulo">
+    <section class="section section--light" aria-labelledby="iconografia-titulo">
       <div class="container stack">
         <div class="section__header" data-reveal>
           <h2 class="section__title" id="iconografia-titulo">Iconografia</h2>
           <p class="section__text">Uma família de 8 ícones construída a partir de formas geométricas simples, que representam tecnologia, velocidade, dados e inteligência artificial.</p>
         </div>
         <figure class="media media--wide" data-reveal>
-          <img src="assets/tech-integra/iconografia.png" alt="Os 8 ícones da identidade em azul sobre fundo preto" loading="lazy" width="2016" height="1134">
+          <img src="assets/tech-integra/iconografia.webp" alt="Os 8 ícones da identidade em azul sobre fundo preto" loading="lazy" width="2016" height="1134">
         </figure>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="brindes-titulo">
+    <section class="section section--light" aria-labelledby="brindes-titulo">
       <div class="container stack brindes">
         <div class="section__header" data-reveal>
           <h2 class="section__title" id="brindes-titulo">Brindes</h2>
@@ -319,10 +335,10 @@
           <h3 class="sub__title" data-reveal>Bottons ecobag</h3>
           <div class="grid-2">
             <figure class="media media--square" data-reveal>
-              <img src="assets/tech-integra/bottons.jpg" alt="Quatro bottons com os ícones do evento" loading="lazy" width="984" height="984">
+              <img src="assets/tech-integra/bottons.webp" alt="Quatro bottons com os ícones do evento" loading="lazy" width="984" height="984">
             </figure>
             <figure class="media media--square" data-reveal style="--delay: .15s">
-              <img src="assets/tech-integra/ecobag.jpg" alt="Ecobag com os ícones e o logo Contabilizei tech.integra" loading="lazy" width="984" height="984">
+              <img src="assets/tech-integra/ecobag.webp" alt="Ecobag com os ícones e o logo Contabilizei tech.integra" loading="lazy" width="984" height="984">
             </figure>
           </div>
         </div>
@@ -330,14 +346,14 @@
         <div class="sub">
           <h3 class="sub__title" data-reveal>Adesivos</h3>
           <figure class="media media--wide" data-reveal>
-            <img src="assets/tech-integra/adesivos.jpg" alt="Três adesivos redondos com a frase “Movidos pelo cliente, impulsionados pela IA” colados em um notebook" loading="lazy" width="2016" height="1134">
+            <img src="assets/tech-integra/adesivos.webp" alt="Três adesivos redondos com a frase “Movidos pelo cliente, impulsionados pela IA” colados em um notebook" loading="lazy" width="2016" height="1134">
           </figure>
         </div>
 
         <div class="sub">
           <h3 class="sub__title" data-reveal>Wallpapers</h3>
           <figure class="media media--wide" data-reveal>
-            <img src="assets/tech-integra/wallpaper.png" alt="Wallpaper com os ícones e traços da identidade em azul, ciano e branco" loading="lazy" width="2016" height="1134">
+            <img src="assets/tech-integra/wallpaper.webp" alt="Wallpaper com os ícones e traços da identidade em azul, ciano e branco" loading="lazy" width="2016" height="1134">
           </figure>
         </div>
       </div>
@@ -351,17 +367,17 @@
         </div>
         <div class="grid-2">
           <figure class="media media--landscape" data-reveal>
-            <img src="assets/Imagem do evento 4.jpg" alt="Crachás do Tech Integra com o logo Contabilizei tech.integra" loading="lazy" width="2048" height="1365">
+            <img src="assets/tech-integra/evento-crachas.webp" alt="Crachás do Tech Integra com o logo Contabilizei tech.integra" loading="lazy" width="2048" height="1365">
           </figure>
           <figure class="media media--landscape" data-reveal style="--delay: .15s">
-            <img src="assets/Imagem do evento 5.jpg" alt="Cordões de crachá estampados com o logo e os ícones do evento" loading="lazy" width="2048" height="1365">
+            <img src="assets/tech-integra/evento-cordoes.webp" alt="Cordões de crachá estampados com o logo e os ícones do evento" loading="lazy" width="2048" height="1365">
           </figure>
         </div>
         <figure class="media media--photo" data-reveal>
-          <img src="assets/Imagem do evento 3.jpg" alt="Time vencedor do hackathon comemorando no palco com troféus" loading="lazy" width="2048" height="1365">
+          <img src="assets/tech-integra/evento-hackathon.webp" alt="Time vencedor do hackathon comemorando no palco com troféus" loading="lazy" width="2048" height="1365">
         </figure>
         <figure class="media media--photo" data-reveal>
-          <img src="assets/Imagem do evento.jpg" alt="Auditório lotado durante o Tech Integra" loading="lazy">
+          <img src="assets/tech-integra/evento-auditorio.webp" alt="Auditório lotado durante o Tech Integra" loading="lazy">
         </figure>
       </div>
     </section>
@@ -399,7 +415,7 @@
     <div class="container">
       <div class="footer__main">
         <a href="index.html" class="footer__brand" aria-label="Victor Brito, início">
-          <img src="assets/logo.png" alt="" width="40" height="40">
+          <img src="assets/logo.webp" alt="" width="40" height="40">
           <span><span class="footer__name">Victor Brito</span><span class="footer__role">Product, UX e Visual Designer</span></span>
         </a>
         <nav class="footer__nav" aria-label="Rodapé">
