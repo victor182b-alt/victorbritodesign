@@ -67,7 +67,6 @@
 
     /* Header */
     .site-header { position: sticky; top: 0; z-index: 10; padding: 12px 0; transition: background-color .3s ease; }
-    .site-header.is-scrolled { background: rgba(10, 10, 10, .85); backdrop-filter: blur(12px); }
     .header { display: flex; align-items: center; justify-content: space-between; }
     .header__logo img { width: 40px; height: 40px; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
     .header__logo:hover img { transform: rotate(-12deg) scale(1.08); }
@@ -187,6 +186,7 @@
       .done { padding: 24px; }
     }
   </style>
+  <link rel="stylesheet" href="assets/liquid-glass.css">
 </head>
 <body>
   <div class="site-header">
@@ -427,5 +427,6 @@
       });
     })();
   </script>
+  <script src="assets/liquid-glass.js"></script>
 </body>
 </html>
