@@ -10,16 +10,20 @@ const LABELS = {
   nome: 'Nome',
   contato: 'Contato',
   empresa: 'Empresa',
+  presenca: 'Onde está hoje',
   perfil_cliente: 'Perfil de cliente',
   servicos_valores: 'Serviços e valores',
+  diferencial: 'Diferencial',
   precisa: 'O que precisa',
+  identidade: 'Identidade visual',
   objetivo: 'Objetivo',
+  conteudo: 'Textos e fotos',
   referencias: 'Referências e concorrentes',
   prazo: 'Prazo',
   investimento: 'Investimento previsto',
   extra: 'Observações',
 };
-const REQUIRED = ['nome', 'contato', 'empresa', 'perfil_cliente', 'servicos_valores'];
+const REQUIRED = ['nome', 'contato', 'empresa', 'perfil_cliente', 'servicos_valores', 'diferencial'];
 
 const escape = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 

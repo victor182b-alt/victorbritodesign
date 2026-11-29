@@ -147,6 +147,10 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
     }
     .check input:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(5, 9, 255, .35); }
+    /* escolha única: mesmo estilo do checkbox, mas redondo e com ponto */
+    .check input[type="radio"] { border-radius: 50%; }
+    .check input[type="radio"]:checked { background-image: radial-gradient(circle, #fff 0 4px, transparent 5px); background-size: auto; }
+    .checks--list { grid-template-columns: 1fr; }
 
     .form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 8px; }
     .form__actions .btn { padding: 14px 28px; font-size: 16px; }
@@ -230,21 +234,33 @@
       </label>
 
       <label class="field">
-        <span class="field__label"><span class="field__num">02</span>Perfil de cliente</span>
+        <span class="field__label"><span class="field__num">02</span>Onde sua empresa está hoje? <span class="field__opt">(opcional)</span></span>
+        <span class="field__hint">Link do site, Instagram ou Google Meu Negócio.</span>
+        <input class="input" name="presenca" placeholder="Ex.: instagram.com/studioaurora">
+      </label>
+
+      <label class="field">
+        <span class="field__label"><span class="field__num">03</span>Perfil de cliente</span>
         <span class="field__hint">Me fale um pouco sobre eles: idade, classe social, onde moram, o que valorizam, como chegam até você.</span>
         <textarea class="input" name="perfil_cliente" required placeholder="Ex.: mulheres de 25 a 40 anos, classe B, que trabalham fora e buscam praticidade..."></textarea>
       </label>
 
       <label class="field">
-        <span class="field__label"><span class="field__num">03</span>Serviços que você oferece e valores</span>
+        <span class="field__label"><span class="field__num">04</span>Serviços que você oferece e valores</span>
         <span class="field__hint">Liste os principais serviços ou produtos e quanto cobra (pode ser uma faixa de preço).</span>
         <textarea class="input" name="servicos_valores" required placeholder="Ex.: consultoria individual — R$ 350; pacote mensal — R$ 1.200..."></textarea>
+      </label>
+
+      <label class="field">
+        <span class="field__label"><span class="field__num">05</span>O que faz um cliente escolher você e não o concorrente?</span>
+        <span class="field__hint">Seu diferencial: atendimento, preço, qualidade, rapidez, experiência...</span>
+        <textarea class="input" name="diferencial" required placeholder="Ex.: atendo em até 24h e acompanho cada cliente de perto"></textarea>
       </label>
 
       <h2 class="form__intro">Sobre o projeto</h2>
 
       <fieldset class="field">
-        <legend class="field__label"><span class="field__num">04</span>O que você precisa? <span class="field__opt">(pode marcar mais de um)</span></legend>
+        <legend class="field__label"><span class="field__num">06</span>O que você precisa? <span class="field__opt">(pode marcar mais de um)</span></legend>
         <div class="checks">
           <label class="check"><input type="checkbox" name="precisa" value="Landing page">Landing page</label>
           <label class="check"><input type="checkbox" name="precisa" value="Site institucional">Site institucional</label>
@@ -255,20 +271,38 @@
         </div>
       </fieldset>
 
+      <fieldset class="field">
+        <legend class="field__label"><span class="field__num">07</span>Você já tem identidade visual? <span class="field__opt">(opcional)</span></legend>
+        <div class="checks checks--list">
+          <label class="check"><input type="radio" name="identidade" value="Tenho logo e cores definidas">Tenho logo e cores definidas</label>
+          <label class="check"><input type="radio" name="identidade" value="Tenho, mas quero renovar">Tenho, mas quero renovar</label>
+          <label class="check"><input type="radio" name="identidade" value="Não tenho">Não tenho</label>
+        </div>
+      </fieldset>
+
       <label class="field">
-        <span class="field__label"><span class="field__num">05</span>Qual o principal objetivo? <span class="field__opt">(opcional)</span></span>
+        <span class="field__label"><span class="field__num">08</span>Qual o principal objetivo? <span class="field__opt">(opcional)</span></span>
         <textarea class="input" name="objetivo" placeholder="Ex.: gerar mais pedidos pelo WhatsApp, passar mais credibilidade, lançar um produto novo..."></textarea>
       </label>
 
+      <fieldset class="field">
+        <legend class="field__label"><span class="field__num">09</span>Textos e fotos já estão prontos? <span class="field__opt">(opcional)</span></legend>
+        <div class="checks checks--list">
+          <label class="check"><input type="radio" name="conteudo" value="Sim">Sim</label>
+          <label class="check"><input type="radio" name="conteudo" value="Parcialmente">Parcialmente</label>
+          <label class="check"><input type="radio" name="conteudo" value="Vou precisar de ajuda">Vou precisar de ajuda</label>
+        </div>
+      </fieldset>
+
       <label class="field">
-        <span class="field__label"><span class="field__num">06</span>Referências e concorrentes <span class="field__opt">(opcional)</span></span>
+        <span class="field__label"><span class="field__num">10</span>Referências e concorrentes <span class="field__opt">(opcional)</span></span>
         <span class="field__hint">Links de sites, perfis ou marcas que você admira, ou que concorrem com você.</span>
         <textarea class="input" name="referencias" placeholder="Cole links ou nomes aqui"></textarea>
       </label>
 
       <div class="row">
         <label class="field">
-          <span class="field__label"><span class="field__num">07</span>Prazo desejado <span class="field__opt">(opcional)</span></span>
+          <span class="field__label"><span class="field__num">11</span>Prazo desejado <span class="field__opt">(opcional)</span></span>
           <select class="input" name="prazo">
             <option value="">Selecione</option>
             <option>O quanto antes</option>
@@ -278,7 +312,7 @@
           </select>
         </label>
         <label class="field">
-          <span class="field__label"><span class="field__num">08</span>Investimento previsto <span class="field__opt">(opcional)</span></span>
+          <span class="field__label"><span class="field__num">12</span>Investimento previsto <span class="field__opt">(opcional)</span></span>
           <select class="input" name="investimento">
             <option value="">Selecione</option>
             <option>Até R$ 1.500</option>
@@ -291,7 +325,7 @@
       </div>
 
       <label class="field">
-        <span class="field__label"><span class="field__num">09</span>Algo mais que eu deva saber? <span class="field__opt">(opcional)</span></span>
+        <span class="field__label"><span class="field__num">13</span>Algo mais que eu deva saber? <span class="field__opt">(opcional)</span></span>
         <textarea class="input" name="extra" placeholder="Fique à vontade"></textarea>
       </label>
 
@@ -324,8 +358,9 @@
       const WHATSAPP = '5511976625372';
 
       const LABELS = {
-        nome: 'Nome', contato: 'Contato', empresa: 'Empresa', perfil_cliente: 'Perfil de cliente',
-        servicos_valores: 'Serviços e valores', precisa: 'O que precisa', objetivo: 'Objetivo',
+        nome: 'Nome', contato: 'Contato', empresa: 'Empresa', presenca: 'Onde está hoje', perfil_cliente: 'Perfil de cliente',
+        servicos_valores: 'Serviços e valores', diferencial: 'Diferencial', precisa: 'O que precisa',
+        identidade: 'Identidade visual', objetivo: 'Objetivo', conteudo: 'Textos e fotos',
         referencias: 'Referências', prazo: 'Prazo', investimento: 'Investimento', extra: 'Observações',
       };
 
